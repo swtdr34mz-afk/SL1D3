@@ -65,6 +65,10 @@ namespace swtd::sl1d3
         std::vector<DeviceStatus> deviceStatus() const;
 
         double controlUsedMs (Action a) const { return controlUsed[(size_t) a]; }
+       #if SL1D3_SELFTEST
+        void setSetupAgain() { pushSetup (-1.0); }
+        void flashControl (Action a) { controlUsed[(size_t) a] = juce::Time::getMillisecondCounterHiRes(); }
+       #endif
 
     private:
         void timerCallback() override;

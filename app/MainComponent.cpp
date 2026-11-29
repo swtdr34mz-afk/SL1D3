@@ -300,52 +300,9 @@ namespace swtd::sl1d3
     }
 
    #if SL1D3_SELFTEST
-    // Test builds only: a made-up rig, for screenshots and UI checks.
-    void MainComponent::runDemo()
+    // "check": drives the app like a user would and prints what happened (for test runs).
+    void MainComponent::runCheck (double t)
     {
-        const auto scene = juce::SystemStats::getEnvironmentVariable ("SL1D3_DEMO", {});
-        if (scene.isEmpty()) return;
-        const double t = nowMs() - demoStart;
-        if (demoStep == 0)
-        {
-            demoStep = 1;
-            Session s;
-            s.morphs.clear();
-            s.morphs.reserve (8);   // `main` below must stay valid
-            auto add = [&] (const char* name, const char* a, const char* b) { Morph m; m.name = name; m.nameA = a; m.nameB = b; s.morphs.push_back (m); return &s.morphs.back(); };
-            add ("Intro to Groove", "INTRO", "GROOVE");
-            auto* main = add ("Break to Drop", "BREAK", "DROP");
-            add ("Drop to Outro", "DROP", "OUTRO");
-            add ("Ambient bridge", "DRY", "WASH");
-            auto p = [&] (const char* port, int ch, int cc, int a, int b, Curve c = Curve::linear, float from = 0.0f, float to = 1.0f, const char* name = "", Kind k = Kind::cc)
-            {
-                Param x; x.port = port; x.channel = ch; x.number = cc; x.a = a; x.b = b; x.curve = c; x.from = from; x.to = to; x.name = name; x.kind = k;
-                main->params.push_back (x);
-            };
-            p ("Peak", 1, 74, 22, 118, Curve::smooth);
-            p ("Peak", 1, 71, 90, 34, Curve::linear, 0.0f, 0.6f);
-            p ("Peak", 1, 91, 100, 18, Curve::early, 0.0f, 0.5f, "Reverb send");
-            p ("Hydrasynth", 2, 74, 30, 127, Curve::late);
-            p ("Hydrasynth", 2, 1100, 2000, 14000, Curve::smooth, 0.25f, 1.0f, "Wavescan", Kind::nrpn);
-            p ("Digitakt", 10, 7, 70, 120, Curve::linear, 0.75f, 1.0f, "Kick level");
-            p ("Digitakt", 10, 75, 12, 86, Curve::jump, 0.9f, 0.9f, "Hat decay");
-            p ("Digitakt", 9, 23, 0, 127, Curve::linear, 0.5f, 1.0f, "Delay feedback");
-            s.current = 1;
-            s.glide = 5;
-            s.quantise = Quantise::bar;
-            Control c; c.action = Action::fader; c.number = 0; c.channel = 1; c.srcPort = "nanoKONTROL2"; s.controls.push_back (c);
-            c.action = Action::glideB; c.isNote = true; c.number = 36; s.controls.push_back (c);
-            c.action = Action::glideA; c.number = 37; s.controls.push_back (c);
-            core.session = s;
-            core.sessionChanged();
-            core.selectMorph (1);
-            core.engine.moveTo (scene == "capture" ? 0.0 : 0.38);
-            if (scene == "glide") core.engine.glide (1.0);
-            if (scene == "capture") core.beginCapture (Side::b);
-            if (scene == "empty") { core.session.morphs[1].params.clear(); core.sessionChanged(); }
-        }
-        // "check": drives the app like a user would and prints what happened (for test runs).
-        if (scene == "check")
         {
             auto& e = core.engine;
             auto ok = [] (bool c, const char* what) { std::printf ("%s  %s\n", c ? "ok  " : "FAIL", what); std::fflush (stdout); };
@@ -399,19 +356,6 @@ namespace swtd::sl1d3
                 case 11: if (t > 1500) { std::printf ("check done\n"); juce::JUCEApplication::getInstance()->systemRequestedQuit(); demoStep = 12; } break;
                 default: break;
             }
-            return;
-        }
-
-        if (snapshotPath.isNotEmpty() && t > 1800.0 && demoStep == 1)
-        {
-            demoStep = 2;
-            auto img = createComponentSnapshot (getLocalBounds(), true, 1.0f);
-            juce::File f (snapshotPath);
-            f.deleteFile();
-            juce::FileOutputStream out (f);
-            juce::PNGImageFormat().writeImageToStream (img, out);
-            out.flush();
-            juce::JUCEApplication::getInstance()->systemRequestedQuit();
         }
     }
    #endif
