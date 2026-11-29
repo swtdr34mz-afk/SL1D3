@@ -92,6 +92,9 @@ jobs:
               echo "::error::Minimum macOS is not 11.0"; exit 1
             fi
             ditto -c -k --keepParent "$APP" "dist/SL1D3-$VERSION-macOS.zip"
+            # the installer: the app in Applications, no Gatekeeper trouble (packaging/macos/build_pkg.sh)
+            mkdir -p pkgsrc && cp -R "$APP" pkgsrc/
+            packaging/macos/build_pkg.sh pkgsrc "dist/SL1D3-$VERSION-macOS.pkg" "$VERSION"
           elif [ "${{ runner.os }}" = "Windows" ]; then
             EXE=$(find build -name "SL1D3.exe" | head -1)
             cp "$EXE" "pkg/SL1D3/"
