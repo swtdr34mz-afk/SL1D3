@@ -313,7 +313,13 @@ namespace swtd::sl1d3
                 }
             for (auto& p : session.morph().params) d.params += j (p.port) == name ? 1 : 0;
            #if SL1D3_SELFTEST
-            if (juce::SystemStats::getEnvironmentVariable ("SL1D3_DEMO", {}).isNotEmpty()) { d.online = d.open = true; d.error.clear(); }   // screenshots
+            if (juce::SystemStats::getEnvironmentVariable ("SL1D3_DEMO", {}).isNotEmpty())   // screenshots and the film
+            {
+                d.online = d.open = true;
+                d.error.clear();
+                const auto& ps = session.morph().params;
+                for (int i = 0; i < (int) ps.size(); ++i) if (j (ps[(size_t) i].port) == name) d.lastMs = juce::jmax (d.lastMs, engine.paramSentMs (i));
+            }
            #endif
             out.push_back (d);
         }

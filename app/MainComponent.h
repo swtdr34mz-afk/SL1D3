@@ -43,9 +43,19 @@ namespace swtd::sl1d3
         std::unique_ptr<juce::FileChooser> chooser;
        #if SL1D3_SELFTEST
         void runDemo();
+        void runCheck (double t);
+        void filmStart();
+        void filmSetState (int frame);
+        void filmTick();
         juce::String snapshotPath;
         double demoStart = 0.0;
         int demoStep = 0;
+        struct CallbackTimer : juce::Timer { std::function<void()> callback; void timerCallback() override { if (callback) callback(); } };
+        CallbackTimer filmTimer;
+        juce::File filmDir;
+        std::unique_ptr<juce::FileOutputStream> filmMeters;
+        int filmFrame = -1;
+        double filmSetAt = 0.0, filmLastBeat = -1.0;
        #endif
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MainComponent)

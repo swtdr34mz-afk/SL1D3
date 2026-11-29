@@ -444,8 +444,10 @@ namespace swtd::sl1d3
             shown = p;
             repaint();
         }
-        padA.lit = ! core.engine.isGliding() && shown <= 0.0005;
-        padB.lit = ! core.engine.isGliding() && shown >= 0.9995;
+        // A pad stays lit while its glide runs, and when the fader sits at its scene.
+        const bool gl = core.engine.isGliding();
+        padA.lit = gl ? core.engine.glideTarget() < 0.5 : shown <= 0.0005;
+        padB.lit = gl ? core.engine.glideTarget() >= 0.5 : shown >= 0.9995;
         padThrow.lit = core.engine.isThrowing();
         for (auto* pad : { &padA, &padThrow, &padB })
         {

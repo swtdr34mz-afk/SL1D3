@@ -21,6 +21,12 @@
 
 namespace swtd::sl1d3
 {
+   #if SL1D3_SELFTEST
+    #define FILM_OR(x) if (film.on.load()) return film.x.load()
+   #else
+    #define FILM_OR(x)
+   #endif
+
     class Engine
     {
     public:
@@ -88,21 +94,31 @@ namespace swtd::sl1d3
 
         // ---- State for the screen (any thread) ------------------------------------------
         double position() const { return pos.load(); }
-        double glideTarget() const { return target.load(); }
-        bool isGliding() const { return gliding.load(); }
-        bool isWaitingForQuantise() const { return waiting.load(); }
-        double glideProgress() const { return progress.load(); }
-        double hardwareFader() const { return hwPos.load(); }   // -1 = never moved
-        bool isPickedUp() const { return caught.load(); }
-        bool isThrowing() const { return throwing.load(); }
-        double clockBpm() const { return bpmIn.load(); }         // 0 = no clock
-        bool isClockRunning() const { return clockRunning.load(); }
+        double glideTarget() const { FILM_OR (target); return target.load(); }
+        bool isGliding() const { FILM_OR (gliding); return gliding.load(); }
+        bool isWaitingForQuantise() const { FILM_OR (waiting); return waiting.load(); }
+        double glideProgress() const { FILM_OR (progress); return progress.load(); }
+        double hardwareFader() const { FILM_OR (hw); return hwPos.load(); }   // -1 = never moved
+        bool isPickedUp() const { FILM_OR (caught); return caught.load(); }
+        bool isThrowing() const { FILM_OR (throwing); return throwing.load(); }
+        double clockBpm() const { FILM_OR (bpm); return bpmIn.load(); }         // 0 = no clock
+        bool isClockRunning() const { FILM_OR (running); return clockRunning.load(); }
         double effectiveBpm() const;
         int paramValue (int i) const { return i >= 0 && i < maxParams ? values[(size_t) i].load() : -1; }
         double paramSentMs (int i) const { return i >= 0 && i < maxParams ? sentAt[(size_t) i].load() : 0.0; }
         int pendingMessages() const { return pendingCount.load(); }
 
         void drain (std::vector<InEvent>& out);   // message thread
+
+       #if SL1D3_SELFTEST
+        // Test builds only: the demo film sets what the screen shows (glide, clock, pickup) frame by frame.
+        struct Film
+        {
+            std::atomic<bool> on { false }, gliding { false }, waiting { false }, throwing { false }, caught { true }, running { false };
+            std::atomic<double> target { 0.0 }, progress { 0.0 }, hw { -1.0 }, bpm { 0.0 };
+        };
+        Film film;
+       #endif
 
     private:
         struct Port;

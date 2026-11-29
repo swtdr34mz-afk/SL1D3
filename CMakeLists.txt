@@ -62,6 +62,7 @@ target_sources (SL1D3 PRIVATE
     app/AppCore.cpp
     app/DeckView.cpp
     app/Engine.cpp
+    app/Film.cpp
     app/Lang.cpp
     app/Main.cpp
     app/MainComponent.cpp

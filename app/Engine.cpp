@@ -231,6 +231,14 @@ namespace swtd::sl1d3
         snap->setup = s;
         snap->jumpTo = jumpTo;
         for (auto& p : s.params) snap->paramPort.push_back (findPortByName (juce::String::fromUTF8 (p.port.c_str()), false));
+       #if SL1D3_SELFTEST
+        if (film.on.load())   // the film's rig is made up: give every device a port of its own that "sends"
+        {
+            juce::StringArray names;
+            snap->paramPort.clear();
+            for (auto& p : s.params) { names.addIfNotAlreadyThere (p.port); snap->paramPort.push_back (maxPorts + names.indexOf (p.port)); }
+        }
+       #endif
         for (auto& c : s.controls)
             snap->controls.push_back ({ c.srcPort.isEmpty() ? -1 : findPortByName (c.srcPort, true), c.isNote, c.channel, c.number, c.action });
         for (auto& f : s.fastPorts)
@@ -275,6 +283,9 @@ namespace swtd::sl1d3
 
     bool Engine::sendBytes (int port, const uint8_t* b, int n)
     {
+       #if SL1D3_SELFTEST
+        if (film.on.load() && port >= maxPorts) return true;
+       #endif
         if (port < 0 || port >= numPorts.load()) return false;
         auto& p = *ports[(size_t) port];
         const juce::SpinLock::ScopedTryLockType l (p.outLock);
