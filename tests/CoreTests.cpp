@@ -247,7 +247,7 @@ static void pickup()
     CHECK_EQ (p.feed (1.0, 0.9), 1.0);
 }
 
-static void clock()
+static void clockFollower()
 {
     ClockFollower c;
     CHECK (! c.isPresent (0.0));
@@ -365,7 +365,7 @@ int main()
     capture();
     motion();
     pickup();
-    clock();
+    clockFollower();
     sender();
     std::printf ("%d checks, %d failed\n", checks, failures);
     return failures == 0 ? 0 : 1;
