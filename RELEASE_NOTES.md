@@ -3,6 +3,7 @@
 ## New in 1.1.0
 
 - **Phone remote:** click **PHONE** at the top, switch it on and scan the QR code with your phone (same Wi-Fi). The phone becomes a big crossfader with your scene names, the A / B / Glide pads, **Throw** (hold), the glide time and the transitions. Nothing to install on the phone. *New link* makes old QR codes stop working.
+- **Your own phone page:** tap **EDIT** on the phone to hide, move and rename the controls, pick knob or fader and make your own tabs. *DEFAULT* brings the original page back.
 - Windows may ask once about network access: allow it for private networks.
 
 ## Install
