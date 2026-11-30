@@ -1,3 +1,5 @@
+# Mac runners are scarce (a few at a time for the whole account): the Mac builds only on a release (tag, release,
+# manual run) and on a pull request labelled 'mac' (set right before the merge) - not on every push.
 name: Build
 
 # Builds SL1D3 for Windows (x64), macOS (Universal: Intel + Apple Silicon) and Linux (x64)
@@ -11,7 +13,13 @@ on:
   push:
     branches: [ main ]
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
+
+# a pull request's older runs stop when a newer one starts
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   version:
@@ -38,13 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            name: Windows
-          - os: macos-latest
-            name: macOS
-          - os: ubuntu-22.04
-            name: Linux
+        include: ${{ fromJSON((github.event_name == 'release' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') || contains(github.event.pull_request.labels.*.name, 'mac')) && '[{"os":"windows-latest","name":"Windows"},{"os":"macos-latest","name":"macOS"},{"os":"ubuntu-22.04","name":"Linux"}]' || '[{"os":"windows-latest","name":"Windows"},{"os":"ubuntu-22.04","name":"Linux"}]') }}
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.name }}
 
@@ -92,6 +94,9 @@ jobs:
               echo "::error::Minimum macOS is not 11.0"; exit 1
             fi
             ditto -c -k --keepParent "$APP" "dist/SL1D3-$VERSION-macOS.zip"
+            # the installer: the app in Applications, no Gatekeeper trouble (packaging/macos/build_pkg.sh)
+            mkdir -p pkgsrc && cp -R "$APP" pkgsrc/
+            packaging/macos/build_pkg.sh pkgsrc "dist/SL1D3-$VERSION-macOS.pkg" "$VERSION"
           elif [ "${{ runner.os }}" = "Windows" ]; then
             EXE=$(find build -name "SL1D3.exe" | head -1)
             cp "$EXE" "pkg/SL1D3/"
