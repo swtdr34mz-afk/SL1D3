@@ -31,6 +31,8 @@ parameters by hand.
 - **Your controller:** **MIDI LEARN**, click the fader or a pad, move a fader or hit a pad on your controller.
   A hardware fader picks up softly: after a glide it only takes over once you reach the fader's position
   (a dashed marker shows where your hardware fader is).
+- **Phone remote:** **PHONE** at the top shows a QR code. Scan it with your phone (same Wi-Fi): a big crossfader
+  with your scene names, the A / B / Glide pads, Throw, the glide time and the transitions. Nothing to install.
 - **Keys:** Left / Right = glide to A / B, Space = to the other side, hold Down = throw,
   1–9, Page Up / Page Down = transition.
 

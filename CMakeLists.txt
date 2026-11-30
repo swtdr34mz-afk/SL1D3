@@ -4,7 +4,7 @@ cmake_minimum_required (VERSION 3.22)
 # own macOS version becomes the minimum.
 set (CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 
-project (SL1D3 VERSION 1.0.0 LANGUAGES C CXX)
+project (SL1D3 VERSION 1.1.0 LANGUAGES C CXX)
 
 set (CMAKE_CXX_STANDARD 20)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -56,7 +56,8 @@ juce_add_gui_app (SL1D3
     VERSION ${PROJECT_VERSION}
     ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon.png"
     NEEDS_CURL FALSE
-    NEEDS_WEB_BROWSER FALSE)
+    NEEDS_WEB_BROWSER FALSE
+    PLIST_TO_MERGE "<plist><dict><key>NSLocalNetworkUsageDescription</key><string>The phone remote lets your phone control SL1D3 over your Wi-Fi.</string></dict></plist>")
 
 target_sources (SL1D3 PRIVATE
     app/AppCore.cpp
@@ -69,9 +70,10 @@ target_sources (SL1D3 PRIVATE
     app/ParamList.cpp
     app/Platform.cpp
     app/Session.cpp
-    app/SideBar.cpp)
+    app/SideBar.cpp
+    swtd-remote/SwtdRemote.cpp)
 
-target_include_directories (SL1D3 PRIVATE app swtd-core)
+target_include_directories (SL1D3 PRIVATE app swtd-core swtd-remote)
 
 target_compile_definitions (SL1D3 PRIVATE
     JUCE_WEB_BROWSER=0
