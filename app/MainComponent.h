@@ -6,6 +6,7 @@
 #include "DeckView.h"
 #include "ParamList.h"
 #include "SideBar.h"
+#include "SwtdRemote.h"
 
 namespace swtd::sl1d3
 {
@@ -35,6 +36,11 @@ namespace swtd::sl1d3
         juce::TooltipWindow tooltips { this, 700 };
 
         juce::TextButton menuButton { TR ("Menu") };
+
+        // Phone remote: the crossfader, the glide pads, THROW and the transitions on a phone over Wi-Fi.
+        swtd::remote::Remote remote { "SL1D3", swtd::colours::violet };
+        std::unique_ptr<juce::Component> phoneButton;
+        void setupRemote();
         Stepper bpm { {}, 40, 240, 120 };
         juce::Rectangle<int> headerArea, brandArea, titleArea, clockArea;
         juce::String notice;

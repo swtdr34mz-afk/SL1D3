@@ -1,15 +1,10 @@
 **SL1D3 turns your whole DAWless rig from one scene into another with a single fader.** Free, offline, no account, no tracking.
 
-## New in 1.0.0
+## New in 1.1.0
 
-- **Two scenes, one fader:** save scene A (say BREAK) and scene B (DROP): filter, reverb, volume, decay on every synth. One fader, pad or key blends all of them at once.
-- **Capture instead of typing:** press *Capture A*, turn the knobs on your synths, press *Done*. Same for B. SL1D3 writes down every knob you touched (CC and NRPN).
-- **Glide pads:** A and B glide over 1 beat to 16 bars, timed by incoming MIDI clock, and can wait for the next beat or bar. **Throw** (hold) jumps to the other scene for a fill and back when you let go.
-- **Per parameter:** its own curve (linear, smooth, early, late, jump) and its own part of the fader, so the reverb only opens in the last third.
-- **Your controller:** MIDI learn for the fader and the pads. A hardware fader picks up softly, nothing jumps.
-- **Never chokes a MIDI cable:** sends only what changes, within what a 5-pin DIN cable can carry.
-- **Transitions list:** one per song or per change, Program Change can pick them, imports the songs and channels of a **BR41NROD** setlist.
-- English and Russian.
+- **Phone remote:** click **PHONE** at the top, switch it on and scan the QR code with your phone (same Wi-Fi). The phone becomes a big crossfader with your scene names, the A / B / Glide pads, **Throw** (hold), the glide time and the transitions. Nothing to install on the phone. *New link* makes old QR codes stop working.
+- **Your own phone page:** tap **EDIT** on the phone to hide, move and rename the controls, pick knob or fader and make your own tabs. *DEFAULT* brings the original page back.
+- Windows may ask once about network access: allow it for private networks.
 
 ## Install
 

@@ -23,6 +23,7 @@ namespace swtd::sl1d3
         bpm.setValue ((int) std::round (core.session.manualBpm));
         bpm.onChange = [this] (int v) { core.session.manualBpm = v; core.sessionChanged(); };
         bpm.setTooltip (TR ("Tempo for glides when no MIDI clock comes in"));
+        setupRemote();
 
         keepKeysForApp (*this);
        #if SL1D3_SELFTEST
@@ -32,6 +33,48 @@ namespace swtd::sl1d3
        #endif
         setSize (1320, 840);
         startTimerHz (15);
+    }
+
+    void MainComponent::setupRemote()
+    {
+        using K = swtd::remote::Kind;
+        auto& e = core.engine;
+        remote.addValue ("x", TR ("Crossfader"), "LIVE", K::hfader,
+                         [&e] { return (float) e.position(); }, [&e] (float v) { e.moveTo ((double) v); },
+                         [&e] { return juce::String (juce::roundToInt (e.position() * 100.0)) + " %"; },
+                         { core.session.morph().nameA, core.session.morph().nameB });
+        remote.addAction ("toA", TR ("Glide to A"), "LIVE", [&e] { e.glide (0.0); }, K::pad);
+        remote.addAction ("toB", TR ("Glide to B"), "LIVE", [&e] { e.glide (1.0); }, K::pad);
+        remote.addAction ("other", TR ("Glide"), "LIVE", [&e] { e.glideOther(); }, K::pad);
+        remote.addValue ("throw", TR ("Throw"), "LIVE", K::hold,
+                         [&e] { return e.isThrowing() ? 1.0f : 0.0f; },
+                         [&e] (float v) { if (v >= 0.5f) e.throwOn(); else e.throwOff(); });
+        remote.setLitGetter ("toA", [&e] { return e.isGliding() ? e.glideTarget() < 0.5 : e.position() <= 0.0005; });
+        remote.setLitGetter ("toB", [&e] { return e.isGliding() ? e.glideTarget() >= 0.5 : e.position() >= 0.9995; });
+        remote.setLitGetter ("other", [&e] { return e.isGliding(); });
+        juce::StringArray glides;
+        for (int i = 0; i < numGlides; ++i) glides.add (glideName (i));
+        remote.addValue ("glide", TR ("Glide time"), "LIVE", K::choice,
+                         [this] { return (float) core.session.glide / (float) (numGlides - 1); },
+                         [this] (float v) { core.session.glide = juce::roundToInt (v * (numGlides - 1)); core.sessionChanged(); },
+                         [this] { return glideName (core.session.glide); }, glides);
+        remote.setPresetHooks ([this] (int d)
+                               {
+                                   const int n = (int) core.session.morphs.size();
+                                   core.selectMorph ((core.session.current + d + n) % n);
+                               },
+                               [this] { return core.session.morph().name; });
+        remote.setStatusGetter ([&e]
+        {
+            const double b = e.effectiveBpm();
+            juce::String s = juce::String (b, 1) + " BPM";
+            if (e.isWaitingForQuantise()) s << " · " << TR ("waiting");
+            else if (e.isGliding()) s << " · " << TR ("gliding") << " " << juce::roundToInt (e.glideProgress() * 100.0) << " %";
+            return s;
+        });
+        phoneButton = remote.makeButton (text, key);
+        addAndMakeVisible (*phoneButton);
+        remote.start();
     }
 
     MainComponent::~MainComponent()
@@ -58,6 +101,8 @@ namespace swtd::sl1d3
             auto h = headerArea.reduced (18, 12);
             brandArea = h.removeFromLeft (230);
             menuButton.setBounds (h.removeFromRight (84).reduced (0, 4));
+            h.removeFromRight (10);
+            if (phoneButton != nullptr) phoneButton->setBounds (h.removeFromRight (92).reduced (0, 5));
             h.removeFromRight (16);
             clockArea = h.removeFromRight (210);
             bpm.setBounds (clockArea.removeFromRight (92).reduced (0, 6));
@@ -142,6 +187,7 @@ namespace swtd::sl1d3
     void MainComponent::timerCallback()
     {
         repaint (headerArea);
+        remote.setOptions ("x", { core.session.morph().nameA, core.session.morph().nameB });
        #if SL1D3_SELFTEST
         runDemo();
        #endif
