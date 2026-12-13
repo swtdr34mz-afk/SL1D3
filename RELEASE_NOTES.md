@@ -1,9 +1,11 @@
 **SL1D3 turns your whole DAWless rig from one scene into another with a single fader.** Free, offline, no account, no tracking.
 
 ## Unreleased
+
+## New in 1.2.0
 <!-- no-announce -->
 
-- **New look:** dark glass panels with glowing edges and lit dot-matrix headings, the same style as the other SWTD AUDIO tools. [minor]
+- **New look:** dark glass panels with glowing edges and lit dot-matrix headings, the same style as the other SWTD AUDIO tools.
 
 ## New in 1.1.2
 <!-- no-announce -->
