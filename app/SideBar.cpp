@@ -40,8 +40,8 @@ namespace swtd::sl1d3
 
     void SideBar::paint (juce::Graphics& g)
     {
-        g.fillAll (chrome);
-        g.setColour (border);
+        g.fillAll (chrome.withAlpha (0.85f));
+        g.setColour (brand.withAlpha (0.3f));
         g.fillRect (getLocalBounds().removeFromRight (1));
 
         drawLabel (g, TR ("Transitions"), titleArea);
