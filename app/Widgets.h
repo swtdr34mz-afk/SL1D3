@@ -11,10 +11,10 @@ namespace swtd::sl1d3
     // The two scenes: A is cool blue, B is warm pink; the fader blends between them.
     namespace scene
     {
-        inline const juce::Colour a     { 0xff6fb2ff };
-        inline const juce::Colour b     { 0xffff7aa6 };
-        inline const juce::Colour aWell { 0xff0f1a28 };
-        inline const juce::Colour bWell { 0xff2a1019 };
+        inline const juce::Colour a     { 0xff00d4ff };
+        inline const juce::Colour b     { 0xffc04dff };
+        inline const juce::Colour aWell { 0xff0a2a33 };
+        inline const juce::Colour bWell { 0xff24102e };
         inline juce::Colour mix (double x) { return a.interpolatedWith (b, (float) juce::jlimit (0.0, 1.0, x)); }
     }
 

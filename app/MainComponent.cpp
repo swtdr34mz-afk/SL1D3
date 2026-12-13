@@ -117,7 +117,7 @@ namespace swtd::sl1d3
 
     void MainComponent::paint (juce::Graphics& g)
     {
-        g.fillAll (background);
+        swtd::drawBackground (g, getLocalBounds().toFloat());
         g.setColour (chrome);
         g.fillRect (headerArea);
         g.setColour (border);
@@ -141,7 +141,7 @@ namespace swtd::sl1d3
             b.removeFromLeft (10);
             g.setColour (text);
             g.setFont (fonts::mono (22.0f, true).withExtraKerningFactor (0.12f));
-            g.drawText ("SL1D3", b.removeFromTop (24), juce::Justification::centredLeft);
+            swtd::drawName (g, "SL1D3", b.removeFromTop (24));
             drawLabel (g, "SWTD AUDIO", b.removeFromTop (14), juce::Justification::centredLeft, textOff);
         }
 
