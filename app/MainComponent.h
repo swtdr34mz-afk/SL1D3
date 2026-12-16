@@ -3,6 +3,7 @@
 // the deck with the crossfader on top, the parameters below.
 
 #include "AppCore.h"
+#include "SwtdKofi.h"   /* (a copy of swtd-common's) */
 #include "DeckView.h"
 #include "ParamList.h"
 #include "SideBar.h"
@@ -36,6 +37,7 @@ namespace swtd::sl1d3
         juce::TooltipWindow tooltips { this, 700 };
 
         juce::TextButton menuButton { TR ("Menu") };
+        swtd::KofiButton kofi;
 
         // Phone remote: the crossfader, the glide pads, THROW and the transitions on a phone over Wi-Fi.
         swtd::remote::Remote remote { "SL1D3", swtd::colours::violet };

@@ -17,6 +17,7 @@ namespace swtd::sl1d3
         addAndMakeVisible (deck);
         addAndMakeVisible (params);
         addAndMakeVisible (menuButton);
+        addAndMakeVisible (kofi);
         addAndMakeVisible (bpm);
         menuButton.onClick = [this] { showMenu(); };
         bpm.textFromValue = [] (int v) { return juce::String (v); };
@@ -106,6 +107,8 @@ namespace swtd::sl1d3
             h.removeFromRight (16);
             clockArea = h.removeFromRight (210);
             bpm.setBounds (clockArea.removeFromRight (92).reduced (0, 6));
+            h.removeFromRight (12);
+            kofi.setBounds (h.removeFromRight (26).withSizeKeepingCentre (26, 26));   // Ko-fi: in front of the clock
             titleArea = h.reduced (16, 0);
         }
         side.setBounds (r.removeFromLeft (250));
