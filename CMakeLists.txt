@@ -4,6 +4,11 @@ cmake_minimum_required (VERSION 3.22)
 # own macOS version becomes the minimum.
 set (CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 
+# Windows: build the MSVC runtime into the plugin (no MSVCP140.dll needed). Must be set before project(),
+# and MSVC is not known yet there, so check WIN32. Otherwise hosts with an older runtime DLL fail to scan it.
+if(WIN32)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
 project (SL1D3 VERSION 1.2.1 LANGUAGES C CXX)
 
 set (CMAKE_CXX_STANDARD 20)
