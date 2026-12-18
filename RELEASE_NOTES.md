@@ -1,6 +1,7 @@
 **SL1D3 turns your whole DAWless rig from one scene into another with a single fader.** Free, offline, no account, no tracking.
 
 ## Unreleased
+- Fix: the update check now reads the right version number. <!-- no-announce -->
 
 ## New in 1.3
 - Windows: no longer needs the Visual C++ runtime installed – fixes the plugin not showing up in some DAWs (e.g. Ableton Live on Windows 10). <!-- no-announce -->
