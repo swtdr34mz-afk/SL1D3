@@ -1,6 +1,8 @@
 **SL1D3 turns your whole DAWless rig from one scene into another with a single fader.** Free, offline, no account, no tracking.
 
 ## Unreleased
+
+## New in 1.4
 - Fix: the update check now reads the right version number. <!-- no-announce -->
 
 ## New in 1.3
