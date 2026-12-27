@@ -37,4 +37,4 @@
 - **macOS:** unzip, move `SL1D3.app` to *Applications*, double-click. macOS 15: when it says it cannot check the app, open *System Settings → Privacy & Security* and click *Open Anyway* (only the first time). Still blocked? In *Terminal*: `xattr -cr /Applications/SL1D3.app`
 - **Linux:** unpack and run `SL1D3/SL1D3`.
 
-Bugs and ideas: [Discord](https://discord.gg/38wPnGZb7) · Support: [Ko-fi](https://ko-fi.com/swtdr34mz)
+Bugs and ideas: [Discord](https://discord.gg/QEp8KqBcdG) · Support: [Ko-fi](https://ko-fi.com/swtdr34mz)

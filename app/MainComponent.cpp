@@ -341,7 +341,7 @@ namespace swtd::sl1d3
         m.addSeparator();
         m.addSectionHeader (TR ("Help & community"));
         m.addItem (TR ("Keys: Left/Right = glide to A/B, Space = to the other side, hold Down = throw, 1-9 / PgUp / PgDn = transition"), false, false, [] {});
-        m.addItem (TR ("Bugs & ideas: Discord"), [] { juce::URL ("https://discord.gg/38wPnGZb7").launchInDefaultBrowser(); });
+        m.addItem (TR ("Bugs & ideas: Discord"), [] { juce::URL ("https://discord.gg/QEp8KqBcdG").launchInDefaultBrowser(); });
         m.addItem (TR ("Updates & manual"), [] { juce::URL ("https://github.com/swtdr34mz-afk/SL1D3").launchInDefaultBrowser(); });
         m.addItem (juce::String::fromUTF8 ("♥  ") + TR ("Support SL1D3 on Ko-fi"), [] { juce::URL ("https://ko-fi.com/swtdr34mz").launchInDefaultBrowser(); });
         m.addItem ("SL1D3 " + juce::JUCEApplication::getInstance()->getApplicationVersion() + "  ·  SWTD AUDIO", false, false, [] {});
