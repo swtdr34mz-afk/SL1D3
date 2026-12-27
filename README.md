@@ -6,7 +6,7 @@ between them on all devices at the same time. No more turning five knobs on five
 Spoken "slide". Free, offline, no account, no tracking. Windows 10/11, macOS 11 or newer, and Linux.
 
 **Download:** [Releases](https://github.com/swtdr34mz-afk/SL1D3/releases) ·
-**Bugs & ideas:** [Discord](https://discord.gg/38wPnGZb7) · **Support:** [Ko-fi](https://ko-fi.com/swtdr34mz)
+**Bugs & ideas:** [Discord](https://discord.gg/QEp8KqBcdG) · **Support:** [Ko-fi](https://ko-fi.com/swtdr34mz)
 
 ![SL1D3 gliding from BREAK to DROP](docs/glide.png)
 
